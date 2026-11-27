@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-menu-button slot="start" color="light"></ion-menu-button>
+
+    <ion-title>🍴 ReservApp</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="bienvenida">
+    <h1>¡Hola!</h1>
+    <p>¿Dónde te gustaría comer hoy?</p>
+    <span>Encuentra tu restaurante favorito y reserva tu mesa.</span>
+  </div>
+
+  <ion-searchbar
+    placeholder="Buscar restaurante o comida..."
+    animated="true"
+    debounce="200"
+    (ionInput)="buscarRestaurantes($event)">
+  </ion-searchbar>
+
+  <div class="titulo-seccion">
+    <h2>Restaurantes disponibles</h2>
+    <p>Descubre nuestras opciones para ti</p>
+  </div>
+
+  <ion-list lines="none" class="lista-restaurantes">
+
+    @for (restaurante of restaurantesFiltrados; track restaurante.nombre) {
+
+      <ion-card class="tarjeta-restaurante">
+
+        <ion-card-header>
+          <ion-card-title>
+            {{ restaurante.nombre }}
+          </ion-card-title>
+
+          <ion-card-subtitle>
+            {{ restaurante.categoria }} · ⭐ {{ restaurante.calificacion }}
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p>{{ restaurante.descripcion }}</p>
+
+          <ion-button
+            expand="block"
+            color="secondary"
+            [routerLink]="['/reservas']"
+            [queryParams]="{ restaurante: restaurante.nombre }">
+            Ver restaurante
+          </ion-button>
+        </ion-card-content>
+
+      </ion-card>
+
+    } @empty {
+      <div class="sin-resultados">
+        <h3>No encontramos restaurantes</h3>
+        <p>Prueba con otro nombre o tipo de comida.</p>
+      </div>
+    }
+
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button
+      routerLink="/mis-reservas"
+      color="secondary"
+      aria-label="Consultar mis reservas">
+      <ion-icon name="calendar-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="menu-inferior">
+
+      <ion-button fill="clear" routerLink="/home">
+        <div class="opcion-menu activo">
+          <span>🏠</span>
+          <small>Inicio</small>
+        </div>
+      </ion-button>
+
+      <ion-button fill="clear" routerLink="/mis-reservas">
+        <div class="opcion-menu">
+          <span>📅</span>
+          <small>Mis reservas</small>
+        </div>
+      </ion-button>
+
+      <ion-button fill="clear" routerLink="/perfil">
+        <div class="opcion-menu">
+          <span>👤</span>
+          <small>Perfil</small>
+        </div>
+      </ion-button>
+
+    </div>
+  </ion-toolbar>
+</ion-footer>

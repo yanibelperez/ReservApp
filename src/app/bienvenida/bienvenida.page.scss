@@ -1,0 +1,62 @@
+
+.bienvenida {
+  max-width: 420px;
+  margin: 35px auto;
+  text-align: center;
+}
+
+h1 {
+  color: #192e53;
+  font-size: 30px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.bienvenida > p {
+  color: #333333;
+  font-size: 14px;
+}
+
+ion-card {
+  margin-top: 25px;
+  box-shadow: none;
+  background: white;
+}
+
+h2 {
+  color: #192e53;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+ion-item {
+  --border-color: #222222;
+  --border-radius: 12px;
+  --border-width: 1.5px;
+  margin-bottom: 15px;
+}
+
+ion-button {
+  --background: #192e53;
+  --border-radius: 12px;
+  height: 55px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+ion-button[fill="outline"] {
+  --background: white;
+  --color: #192e53;
+  --border-color: #192e53;
+  --border-width: 2px;
+}
+
+.texto-centro {
+  color: #333333;
+  font-size: 13px;
+  margin-top: 18px;
+}
+.logo {
+  font-size: 55px;
+  margin-bottom: 5px;
+}

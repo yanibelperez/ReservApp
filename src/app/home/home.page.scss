@@ -1,0 +1,168 @@
+ion-content {
+  --background: #F7F8FA;
+}
+
+ion-toolbar {
+  --background: #243B60;
+  --color: #ffffff;
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.bienvenida {
+  padding: 12px 4px 8px;
+}
+
+.bienvenida h1 {
+  color: #243B60;
+  font-size: 27px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.bienvenida p {
+  color: #35445A;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.bienvenida span {
+  display: block;
+  color: #7A8492;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+ion-searchbar {
+  --background: #ffffff;
+  --color: #263449;
+  --placeholder-color: #8B95A3;
+  --icon-color: #E98273;
+  --border-radius: 12px;
+  padding: 10px 0 15px;
+}
+
+.titulo-seccion {
+  margin: 12px 4px 8px;
+}
+
+.titulo-seccion h2 {
+  color: #243B60;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.titulo-seccion p {
+  color: #87909D;
+  font-size: 13px;
+  margin-top: 0;
+}
+
+.lista-restaurantes {
+  background: transparent;
+  padding: 0;
+}
+
+.tarjeta-restaurante {
+  margin: 12px 0;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(36, 59, 96, 0.08);
+  border: 1px solid #EDF0F4;
+}
+
+ion-card-header {
+  padding: 16px 16px 8px;
+}
+
+ion-card-title {
+  color: #243B60;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+ion-card-subtitle {
+  color: #788494;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+ion-card-content {
+  color: #596579;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+ion-card-content p {
+  margin: 4px 0 14px;
+}
+
+ion-card-content ion-button {
+  --border-radius: 10px;
+  --background: #E98273;
+  --background-hover: #CD7265;
+  --color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  height: 43px;
+  text-transform: none;
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 30px 15px;
+  color: #788494;
+}
+
+.sin-resultados h3 {
+  color: #243B60;
+}
+
+ion-fab-button {
+  --box-shadow: 0 4px 12px rgba(36, 59, 96, 0.2);
+}
+
+ion-footer ion-toolbar {
+  --background: #ffffff;
+  --border-color: #E5E8ED;
+}
+
+.menu-inferior {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.menu-inferior ion-button {
+  --color: #7B8796;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  margin: 0;
+}
+
+.opcion-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.opcion-menu span {
+  font-size: 20px;
+}
+
+.opcion-menu small {
+  font-size: 11px;
+}
+
+.opcion-menu.activo {
+  color: #243B60;
+  font-weight: 700;
+}
+

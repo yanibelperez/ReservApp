@@ -1,0 +1,57 @@
+<ion-app>
+
+  <ion-split-pane contentId="main-content" when="lg">
+
+    <!-- Menú lateral -->
+    <ion-menu contentId="main-content" type="overlay">
+
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>🍴 ReservApp</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+
+        <ion-list>
+
+          <ion-menu-toggle auto-hide="true">
+            <ion-item routerLink="/home" button>
+              <ion-icon name="home-outline" slot="start"></ion-icon>
+              <ion-label>Inicio</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="true">
+            <ion-item routerLink="/mis-reservas" button>
+              <ion-icon name="calendar-outline" slot="start"></ion-icon>
+              <ion-label>Mis reservas</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="true">
+            <ion-item routerLink="/perfil" button>
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+              <ion-label>Mi perfil</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="true">
+            <ion-item routerLink="/bienvenida" button>
+              <ion-icon name="log-out-outline" slot="start"></ion-icon>
+              <ion-label>Cerrar sesión</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+        </ion-list>
+
+      </ion-content>
+
+    </ion-menu>
+
+    <!-- Contenido principal -->
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+
+  </ion-split-pane>
+
+</ion-app>

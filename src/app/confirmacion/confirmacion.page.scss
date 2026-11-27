@@ -1,0 +1,52 @@
+.confirmacion {
+  text-align: center;
+  padding-top: 25px;
+}
+
+.icono-confirmacion {
+  width: 90px;
+  height: 90px;
+  margin: 20px auto;
+  border-radius: 50%;
+  background: #d9f5e3;
+  color: #21864b;
+  font-size: 55px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmacion h1 {
+  color: #192e53;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.mensaje {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+ion-card {
+  text-align: left;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+ion-card h2 {
+  color: #192e53;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+ion-card p {
+  margin: 14px 0;
+  color: #444;
+}
+
+ion-button {
+  margin-top: 15px;
+  --border-radius: 10px;
+}

@@ -1,0 +1,176 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-menu-button slot="start" color="light"></ion-menu-button>
+    <ion-title>🍴 ReservApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="actualizarReservas($event)">
+
+    <ion-refresher-content
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="Actualizando...">
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+  <div class="encabezado-reservas">
+    <h2>Mis reservas</h2>
+    <p>Consulta y administra tus próximas visitas.</p>
+  </div>
+
+  @if (reservas.length > 0) {
+
+    <ion-list lines="none" class="lista-reservas">
+
+      @for (reserva of reservas; track $index; let i = $index) {
+
+        <ion-item-sliding>
+
+          <ion-item
+            class="reserva-item"
+            (pointerdown)="iniciarPulsacion(i)"
+            (pointerup)="cancelarPulsacion()"
+            (pointercancel)="cancelarPulsacion()"
+            (pointerleave)="cancelarPulsacion()">
+
+            <ion-label>
+
+              <div class="reserva-encabezado">
+                <h2>{{ reserva.restaurante }}</h2>
+
+                <span class="estado-reserva">
+                  {{ reserva.estado || 'Confirmada' }}
+                </span>
+              </div>
+
+              <div class="dato-reserva">
+                <span>📅</span>
+                <p>{{ reserva.fecha }}</p>
+              </div>
+
+              <div class="dato-reserva">
+                <span>🕒</span>
+                <p>{{ reserva.hora }}</p>
+              </div>
+
+              <div class="dato-reserva">
+                <span>👥</span>
+                <p>{{ reserva.personas }} personas</p>
+              </div>
+
+            </ion-label>
+
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option
+              color="danger"
+              (click)="eliminarReserva(i)">
+              Eliminar
+            </ion-item-option>
+          </ion-item-options>
+
+        </ion-item-sliding>
+
+      }
+
+    </ion-list>
+
+  } @else {
+
+    <ion-card class="tarjeta-vacia">
+      <ion-card-content class="mensaje-vacio">
+
+        <div class="icono-reserva">📅</div>
+
+        <h3>Aún no tienes reservas</h3>
+
+        <p>
+          Cuando realices una reserva, aparecerá aquí.
+        </p>
+
+        <ion-button
+          expand="block"
+          color="secondary"
+          routerLink="/home">
+          Explorar restaurantes
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+  }
+
+  @if (indiceReservaMenu !== null && reservaSeleccionadaMenu) {
+
+    <div
+      class="fondo-menu-contextual"
+      (click)="cerrarMenuContextual()">
+
+      <div
+        class="menu-contextual"
+        (click)="$event.stopPropagation()">
+
+        <h3>Opciones de reserva</h3>
+
+        <p>{{ reservaSeleccionadaMenu.restaurante }}</p>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="eliminarDesdeMenu()">
+          Eliminar reserva
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          (click)="cerrarMenuContextual()">
+          Cancelar
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  }
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+
+    <div class="menu-inferior">
+
+      <ion-button fill="clear" routerLink="/home">
+        <div class="opcion-menu">
+          <span>🏠</span>
+          <small>Inicio</small>
+        </div>
+      </ion-button>
+
+      <ion-button fill="clear" routerLink="/mis-reservas">
+        <div class="opcion-menu activo">
+          <span>📅</span>
+          <small>Mis reservas</small>
+        </div>
+      </ion-button>
+
+      <ion-button fill="clear" routerLink="/perfil">
+        <div class="opcion-menu">
+          <span>👤</span>
+          <small>Perfil</small>
+        </div>
+      </ion-button>
+
+    </div>
+
+  </ion-toolbar>
+</ion-footer>
+

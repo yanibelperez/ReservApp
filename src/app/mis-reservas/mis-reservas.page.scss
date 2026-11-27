@@ -1,0 +1,230 @@
+
+ion-content {
+  --background: #F7F8FA;
+}
+
+
+.encabezado-reservas {
+  margin: 14px 4px 24px;
+}
+
+.encabezado-reservas h2 {
+  color: #243B60;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.encabezado-reservas p {
+  color: #687487;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+.lista-reservas {
+  background: transparent;
+  padding: 0;
+}
+
+
+.reserva-item {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --padding-start: 17px;
+  --padding-end: 17px;
+  --inner-padding-end: 0;
+  --min-height: 135px;
+
+  margin-bottom: 15px;
+  border: 1px solid #E5E8ED;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(36, 59, 96, 0.07);
+}
+
+.reserva-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.reserva-encabezado h2 {
+  color: #243B60;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+
+.estado-reserva {
+  display: inline-flex;
+  align-items: center;
+  background: #E8F4ED;
+  color: #347C5C;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+
+.dato-reserva {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 9px 0;
+}
+
+.dato-reserva span {
+  font-size: 16px;
+  width: 22px;
+  text-align: center;
+}
+
+.dato-reserva p {
+  color: #596579;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+
+.tarjeta-vacia {
+  margin: 28px 0;
+  border-radius: 17px;
+  box-shadow: 0 4px 13px rgba(36, 59, 96, 0.07);
+}
+
+.mensaje-vacio {
+  text-align: center;
+  padding: 28px 17px;
+}
+
+.icono-reserva {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.mensaje-vacio h3 {
+  color: #243B60;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.mensaje-vacio p {
+  color: #687487;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.fondo-menu-contextual {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.menu-contextual {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.menu-contextual h3 {
+  color: #243B60;
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.menu-contextual p {
+  color: #596579;
+  margin-bottom: 18px;
+}
+
+.menu-contextual ion-button {
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+
+ion-footer ion-toolbar {
+  --background: #ffffff;
+  --min-height: 65px;
+}
+
+.menu-inferior {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  padding: 4px 8px;
+}
+
+.menu-inferior ion-button {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  --color: #596579;
+}
+
+.opcion-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.opcion-menu span {
+  font-size: 21px;
+}
+
+.opcion-menu small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.opcion-menu.activo span,
+.opcion-menu.activo small {
+  color: #E98273;
+  font-weight: 700;
+}
+
+ion-item-sliding {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+ion-item-options {
+  width: 65px;
+  max-width: 65px;
+  flex: 0 0 65px;
+}
+
+ion-item-option {
+  width: 65px;
+  min-width: 65px;
+  max-width: 65px;
+  font-size: 11px;
+  --padding-start: 0;
+  --padding-end: 0;
+}

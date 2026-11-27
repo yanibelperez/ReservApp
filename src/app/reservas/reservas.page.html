@@ -1,0 +1,152 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home" class="boton-regresar">
+        <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>ReservApp</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Información del restaurante</h2>
+
+  <ion-card>
+
+    @if (restauranteSeleccionado) {
+
+      <div
+        class="contenedor-imagen"
+        (pointerdown)="iniciarZoom($event)"
+        (pointermove)="moverZoom($event)"
+        (pointerup)="terminarZoom($event)"
+        (pointercancel)="terminarZoom($event)">
+
+        <img
+          [src]="restauranteSeleccionado.imagen"
+          [alt]="restauranteSeleccionado.nombre"
+          [style.transform]="'scale(' + escalaImagen + ')'"
+          draggable="false">
+
+      </div>
+
+      <p class="ayuda-zoom">
+        Pellizca la imagen con dos dedos para ampliarla.
+      </p>
+
+      @if (escalaImagen > 1.02) {
+        <ion-button
+          fill="clear"
+          size="small"
+          (click)="restablecerImagen()">
+          Restablecer imagen
+        </ion-button>
+      }
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ restauranteSeleccionado.nombre }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <h3>{{ restauranteSeleccionado.categoria }}</h3>
+
+        <p>{{ restauranteSeleccionado.descripcion }}</p>
+
+        <p>
+          <strong>Ubicación de referencia:</strong>
+          {{ restauranteSeleccionado.direccion }}
+        </p>
+
+        <p>
+          <strong>Calificación:</strong>
+          ⭐ {{ restauranteSeleccionado.calificacion }}
+        </p>
+
+      </ion-card-content>
+
+    } @else {
+
+      <ion-card-content>
+        <p>Selecciona un restaurante para consultar su información.</p>
+      </ion-card-content>
+
+    }
+
+  </ion-card>
+
+  <h2>Reservar mesa</h2>
+
+  <p>Completa los siguientes datos para realizar tu reservación.</p>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>Datos de la reserva</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Restaurante</ion-label>
+
+        <ion-select
+          placeholder="Seleccionar restaurante"
+          [(ngModel)]="restaurante">
+
+          @for (r of restaurantes; track r.nombre) {
+            <ion-select-option [value]="r.nombre">
+              {{ r.nombre }}
+            </ion-select-option>
+          }
+
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Fecha</ion-label>
+        <ion-input
+          type="date"
+          [(ngModel)]="fecha">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Hora</ion-label>
+        <ion-input
+          type="time"
+          [(ngModel)]="hora">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Cantidad de personas</ion-label>
+        <ion-input
+          type="number"
+          placeholder="Ej. 2"
+          min="1"
+          [(ngModel)]="personas">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        class="boton-confirmar"
+        (click)="guardarReserva()">
+
+        Confirmar reserva
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

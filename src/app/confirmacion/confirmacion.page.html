@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>ReservApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="confirmacion">
+
+    <div class="icono-confirmacion">
+      ✓
+    </div>
+
+    <h1>¡Reserva confirmada!</h1>
+
+    <p class="mensaje">
+      Tu reservación se ha realizado correctamente.
+    </p>
+
+    @if (reserva) {
+      <ion-card>
+        <ion-card-content>
+
+          <h2>Resumen de tu reserva</h2>
+
+          <p>
+            <strong>Restaurante:</strong>
+            {{ reserva.restaurante }}
+          </p>
+
+          <p>
+            <strong>Fecha:</strong>
+            {{ reserva.fecha }}
+          </p>
+
+          <p>
+            <strong>Hora:</strong>
+            {{ reserva.hora }}
+          </p>
+
+          <p>
+            <strong>Personas:</strong>
+            {{ reserva.personas }}
+          </p>
+
+          <p>
+            <strong>Estado:</strong>
+            {{ reserva.estado }}
+          </p>
+
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <p>No hay información de una reserva reciente.</p>
+    }
+
+    <ion-button expand="block" routerLink="/mis-reservas">
+      Ver mis reservas
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" routerLink="/home">
+      Volver al inicio
+    </ion-button>
+
+  </div>
+
+</ion-content>
