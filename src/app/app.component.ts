@@ -22,8 +22,11 @@ import {
   homeOutline,
   calendarOutline,
   personOutline,
-  logOutOutline
+  logOutOutline,
+  cloudOfflineOutline
 } from 'ionicons/icons';
+
+import { NetworkService } from './services/network.service';
 
 @Component({
   selector: 'app-root',
@@ -47,13 +50,22 @@ import {
 })
 export class AppComponent {
 
-  constructor() {
+  isConnected = true;
+
+  constructor(private networkService: NetworkService) {
     addIcons({
       homeOutline,
       calendarOutline,
       personOutline,
-      logOutOutline
+      logOutOutline,
+      cloudOfflineOutline
     });
+
+    this.networkService.connectionStatus$.subscribe(status => {
+      this.isConnected = status.connected;
+    });
+
+    this.networkService.startNetworkListener();
   }
 
 }

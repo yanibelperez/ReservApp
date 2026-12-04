@@ -2,7 +2,6 @@
 
   <ion-split-pane contentId="main-content" when="lg">
 
-    <!-- Menú lateral -->
     <ion-menu contentId="main-content" type="overlay">
 
       <ion-header>
@@ -49,8 +48,18 @@
 
     </ion-menu>
 
-    <!-- Contenido principal -->
-    <ion-router-outlet id="main-content"></ion-router-outlet>
+    <div id="main-content" class="ion-page">
+
+      @if (!isConnected) {
+        <ion-item color="danger">
+          <ion-icon name="cloud-offline-outline" slot="start"></ion-icon>
+          <ion-label>Sin conexión a Internet</ion-label>
+        </ion-item>
+      }
+
+      <ion-router-outlet></ion-router-outlet>
+
+    </div>
 
   </ion-split-pane>
 

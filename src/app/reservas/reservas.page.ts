@@ -23,6 +23,7 @@ import {
 
 import { addIcons } from 'ionicons';
 import { arrowBack } from 'ionicons/icons';
+import { ReservasStorageService } from '../services/reservas-storage.service';
 
 interface Restaurante {
   nombre: string;
@@ -116,7 +117,8 @@ export class ReservasPage {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private reservasStorageService: ReservasStorageService
   ) {
     addIcons({
       arrowBack
@@ -211,7 +213,7 @@ export class ReservasPage {
     this.escalaImagen = 1;
   }
 
-  guardarReserva() {
+  async guardarReserva() {
     if (
       !this.restaurante ||
       !this.fecha ||
@@ -231,21 +233,16 @@ export class ReservasPage {
       estado: 'Confirmada'
     };
 
-    const reservasGuardadas = JSON.parse(
-      localStorage.getItem('misReservas') || '[]'
-    );
-
-    reservasGuardadas.push(nuevaReserva);
-
-    localStorage.setItem(
-      'misReservas',
-      JSON.stringify(reservasGuardadas)
-    );
+    const conectado = await this.reservasStorageService.guardarReserva(nuevaReserva);
 
     localStorage.setItem(
       'ultimaReserva',
       JSON.stringify(nuevaReserva)
     );
+
+    if (!conectado) {
+      alert('Estás sin conexión, tus datos se guardarán localmente.');
+    }
 
     this.router.navigateByUrl('/confirmacion');
   }

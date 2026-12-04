@@ -1,4 +1,3 @@
-
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -21,6 +20,8 @@ import {
   IonRefresher,
   IonRefresherContent
 } from '@ionic/angular';
+
+import { ReservasStorageService } from '../services/reservas-storage.service';
 
 @Component({
   selector: 'app-mis-reservas',
@@ -56,45 +57,32 @@ export class MisReservasPage {
   private temporizadorPulsacion: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
-    private changeDetector: ChangeDetectorRef
+    private changeDetector: ChangeDetectorRef,
+    private reservasStorageService: ReservasStorageService
   ) {}
 
-  ionViewWillEnter() {
-    this.cargarReservas();
+  async ionViewWillEnter() {
+    await this.cargarReservas();
   }
 
-  cargarReservas() {
-    const datosGuardados = localStorage.getItem('misReservas');
-
+  async cargarReservas() {
     try {
-      this.reservas = datosGuardados
-        ? JSON.parse(datosGuardados)
-        : [];
-
-      if (!Array.isArray(this.reservas)) {
-        this.reservas = [];
-      }
-
+      this.reservas = await this.reservasStorageService.obtenerReservas();
     } catch (error) {
-      console.error('Error al cargar las reservas:', error);
       this.reservas = [];
     }
 
     this.changeDetector.detectChanges();
   }
 
-  actualizarReservas(event: any) {
-    this.cargarReservas();
+  async actualizarReservas(event: any) {
+    await this.cargarReservas();
     event.target.complete();
   }
 
-  eliminarReserva(indice: number) {
-    this.reservas.splice(indice, 1);
-
-    localStorage.setItem(
-      'misReservas',
-      JSON.stringify(this.reservas)
-    );
+  async eliminarReserva(indice: number) {
+    await this.reservasStorageService.eliminarReserva(indice);
+    this.reservas = await this.reservasStorageService.obtenerReservas();
 
     this.indiceReservaMenu = null;
 
